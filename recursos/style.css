@@ -457,3 +457,214 @@ section h2 {
     flex-direction: column;
   }
 }
+
+/* ===== Fase 3: interactividad ===== */
+
+.oculto {
+  display: none !important;
+}
+
+/* Botón hamburguesa (visible solo en smartphone) */
+.btn-menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--sky);
+  color: var(--paper);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Validación visual del formulario */
+.campo input.campo-error,
+.campo textarea.campo-error {
+  background-color: #fce4d6;
+  border-color: #c0562b;
+}
+
+.campo input.campo-ok,
+.campo textarea.campo-ok,
+.campo select.campo-ok {
+  background-color: #e2f0d9;
+  border-color: #6a9c4f;
+}
+
+.campo select {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.mensaje-form {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  background-color: #e2f0d9;
+  border: 1px solid #6a9c4f;
+}
+
+.sin-resultados {
+  margin-top: 1rem;
+}
+
+/* Agenda dinámica */
+.agenda-nuevo {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem 0;
+  border-top: 1px dashed var(--line);
+  align-items: flex-start;
+}
+
+.agenda-nuevo .campo {
+  margin-bottom: 0.9rem;
+  flex: 1 1 0;
+}
+
+.agenda-nuevo .campo:nth-child(2) {
+  flex: 0 0 90px;
+}
+
+.agenda-vacia {
+  padding: 0.9rem 1.1rem;
+  color: #55636e;
+}
+
+@media (max-width: 720px) {
+  .agenda-nuevo {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .barra-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-menu {
+    display: block;
+  }
+
+  /* Menú móvil oculto hasta que JS le agrega la clase "activo" */
+  .menu-nav {
+    display: none;
+  }
+
+  .menu-nav.activo {
+    display: flex;
+  }
+}
+
+/* Agenda con tarifas y desglose */
+.agenda-nuevo {
+  flex-wrap: wrap;
+}
+
+.agenda-nuevo .campo {
+  flex: 1 1 160px;
+}
+
+.agenda-nuevo .campo.campo-servicio {
+  flex: 2 1 260px;
+}
+
+.agenda-nuevo .campo.campo-horas {
+  flex: 0 0 90px;
+}
+
+.agenda-horas {
+  flex: 0 0 auto;
+}
+
+.agenda-subtotal {
+  flex: 0 0 auto;
+  min-width: 80px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.agenda-desglose {
+  padding: 0.7rem 1.1rem;
+  background-color: var(--paper);
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.agenda-desglose p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+
+/* ---------- Clases que reemplazan estilos inline ---------- */
+section.sin-borde-superior {
+  border-top: none;
+}
+
+.separado-abajo {
+  margin-bottom: 1.5rem;
+}
+
+.imagen-contacto {
+  margin-top: 1rem;
+}
+
+/* ---------- Cotización del dólar (API pública) ---------- */
+.agenda-dolar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem 0;
+  border-top: 1px dashed var(--line);
+}
+
+.agenda-dolar .campo {
+  flex: 1 1 220px;
+}
+
+.agenda-actualizar {
+  padding: 0.55rem 1rem;
+  background-color: var(--paper-alt);
+  border: 1px solid var(--line);
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agenda-actualizar:hover:not(:disabled) {
+  background-color: var(--line);
+}
+
+.agenda-actualizar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.agenda-cotizacion {
+  padding: 0.6rem 1.1rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--accent-dark);
+}
+
+.agenda-cotizacion.cotizacion-error {
+  color: #a33a2f;
+}
+
+.agenda-total-usd {
+  background-color: var(--accent-dark);
+}
+
+@media (max-width: 480px) {
+  .agenda-actualizar {
+    width: 100%;
+  }
+}
